@@ -1,3 +1,4 @@
+import 'pixi.js/unsafe-eval'; // o Playloop bloqueia eval, que o Pixi usa por padrão
 import '@fontsource/orbitron/700.css';
 import '@fontsource/orbitron/900.css';
 import './ui/style.css';
@@ -18,6 +19,7 @@ import { History } from './editor/history';
 import type { Tool } from './editor/tools';
 import { Hud, type PlaceType, type ResultView } from './ui/hud';
 import { loadRecord, updateRecord } from './storage/storage';
+import { flushStore, initStore, playloop } from './storage/store';
 import { AudioEngine, type Sfx } from './audio/audio';
 import { Particles } from './render/particles';
 import { newDirector, stepDirector } from './render/director';
@@ -88,6 +90,7 @@ function withBoostTip(f: { title: string; sub: string }, st: CarState) {
 }
 
 async function boot() {
+  await initStore();
   const app = new Application();
   await app.init({ resizeTo: window, background: '#160A33', antialias: true, resolution: Math.min(2, devicePixelRatio), autoDensity: true });
   document.getElementById('app')!.appendChild(app.canvas);
@@ -364,6 +367,7 @@ async function boot() {
     dir = newDirector(Math.max(cam.zoom, 1));
     fx.clear();
     advanced.reset();
+    if (!demo && !replay) playloop?.start();
     updateTutorial(true);
     hud.setTimeControl(paused, timeScale);
     if (!replay) { speedIdx = 0; hud.setReplaySpeed(1); }
@@ -394,6 +398,7 @@ async function boot() {
     const s = sim!, st = s.state;
     if (demo) { endTimer = 1.5; return; } // demonstração do menu: recomeça
     if (mode === 'replay') { hud.toast('Fim do replay', 'R para jogar · Enter para editar', 0); return; }
+    playloop?.complete();
     const attemptBase = { strokes: doc().strokes, inputs: [...s.inputs] };
     if (sandbox) {
       attempts = [...attempts, { ...attemptBase, quality: 0 }].slice(-EDITOR.maxAttempts);
@@ -410,6 +415,7 @@ async function boot() {
     if (!best || attempt.quality > best.quality) best = attempt;
     const prevScore = loadRecord(level.id)?.score ?? 0;
     const record = r.won && r.score > prevScore;
+    if (r.won) playloop?.score(r.score);
     if (r.won) updateRecord(level.id, (rec) => ({
       ...rec,
       stars: rec.stars.map((v, i) => v || r.stars[i]) as [boolean, boolean, boolean],
@@ -661,6 +667,18 @@ async function boot() {
       fuel: st.fuel, fuelTotal: level.fuel ?? 0, stars: st.stars.filter(Boolean).length, starsTotal: st.stars.length,
     });
   });
+
+  if (playloop) {
+    document.body.classList.add('in-playloop');
+    // Desenha um quadro mesmo parado: o próximo jogo do feed já aparece pronto.
+    const still = () => { if (!app.ticker.started) app.ticker.update(performance.now()); };
+    playloop.onMuteChange((muted) => audio.setMuted(muted));
+    playloop.onPause(() => { app.ticker.stop(); audio.setPaused(true); flushStore(); });
+    playloop.onResume(() => { audio.setPaused(false); app.ticker.start(); });
+    app.renderer.on('resize', () => setTimeout(still));
+    app.ticker.update(performance.now());
+    playloop.ready();
+  }
 }
 
 boot();

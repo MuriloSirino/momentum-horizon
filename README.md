@@ -3,10 +3,17 @@
 Puzzle de física 2D: você desenha a pista, o carrinho faz o resto. O universo é synthwave e 100% procedural: sem imagens nem sons externos, só a fonte Orbitron via `@fontsource/orbitron`.
 
 ```bash
-npm install && npm run dev   # jogar (http://localhost:5173)
+npm install && npm run dev   # jogar (http://localhost:5173/dev.html)
 npm test                     # testes (Vitest)
 npm run build                # checagem de tipos + build de produção
+npm run playloop             # build + atualiza o jogo pronto na raiz, lido pelo Playloop
 ```
+
+## Playloop
+
+O Playloop lê a branch main e não compila nada. Por isso `index.html` e `jogo/` são **gerados**: não edite à mão. Mudou algo em `src/`? Rode `npm run playloop`, faça o commit e importe de novo em `/admin`. A página de desenvolvimento é `dev.html`.
+
+No Playloop, o save tem limite de 100 KB: se encher, os fantasmas e depois os rascunhos das fases são descartados; estrelas, recordes e Sandbox ficam.
 
 ## Estado: as 4 fases de desenvolvimento estão concluídas
 

@@ -1,4 +1,6 @@
-/** Configurações do jogador (localStorage). Valores fora da faixa voltam ao padrão. */
+import { readStore, writeStore } from './storage/store';
+
+/** Configurações do jogador. Valores fora da faixa voltam ao padrão. */
 export type Quality = 'high' | 'medium' | 'low';
 
 export interface Settings {
@@ -33,9 +35,5 @@ export function parseSettings(raw: unknown): Settings {
   };
 }
 
-export function loadSettings(): Settings {
-  try { return parseSettings(JSON.parse(localStorage.getItem(KEY) ?? '{}')); } catch { return { ...DEFAULT_SETTINGS }; }
-}
-export function saveSettings(s: Settings) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* sem armazenamento */ }
-}
+export const loadSettings = (): Settings => parseSettings(readStore(KEY));
+export const saveSettings = (s: Settings) => { writeStore(KEY, s); };

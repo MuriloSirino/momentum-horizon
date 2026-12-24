@@ -36,11 +36,13 @@ export class AudioEngine {
   private step = 0;
   private nextTime = 0;
   private musicWanted = false;
+  private muted = false;
+  private paused = false;
   private vol = { music: 0.5, sfx: 0.8 };
 
   /** O navegador só libera áudio após um gesto do usuário: chamado no primeiro toque/tecla. */
   unlock() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') void this.ctx.resume(); return; }
+    if (this.ctx) { this.applySilence(); return; }
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return;
     const ctx = new AC();
@@ -56,6 +58,17 @@ export class AudioEngine {
     for (let i = 0; i < d.length; i++) { seed = (seed * 16807) % 2147483647; d[i] = (seed / 2147483647) * 2 - 1; }
     this.setVolumes(this.vol.music, this.vol.sfx);
     if (this.musicWanted) this.startMusic();
+    this.applySilence();
+  }
+
+  setMuted(muted: boolean) { this.muted = muted; this.applySilence(); }
+  setPaused(paused: boolean) { this.paused = paused; this.applySilence(); }
+
+  /** Mudo ou em pausa, o relógio do áudio para: nada toca nem se acumula. */
+  private applySilence() {
+    if (!this.ctx) return;
+    if (this.muted || this.paused) void this.ctx.suspend();
+    else if (this.ctx.state !== 'running') void this.ctx.resume();
   }
 
   setVolumes(music: number, sfx: number) {
@@ -97,7 +110,7 @@ export class AudioEngine {
   // ---------- efeitos ----------
   play(s: Sfx) {
     const ctx = this.ctx;
-    if (!ctx || this.vol.sfx <= 0) return;
+    if (!ctx || this.vol.sfx <= 0 || this.muted || this.paused) return;
     const t = ctx.currentTime, d = this.sfx;
     switch (s) {
       case 'click': this.tone('square', 1200, 900, t, 0.04, 0.05, d, 3000); break;

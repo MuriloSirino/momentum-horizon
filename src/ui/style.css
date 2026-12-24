@@ -237,3 +237,6 @@ button.tertiary, #menu nav button.tertiary { border: none; background: none !imp
   .toolbar { left: 8px; right: 8px; transform: none; bottom: 10px; }
   .toolbar button { flex: 1; min-width: 0; padding: 11px 4px; font-size: 10px; letter-spacing: 1px; }
 }
+
+/* O Playloop bloqueia downloads. */
+.in-playloop [data-a=sbExport] { display: none; }

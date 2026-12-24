@@ -1,3 +1,4 @@
+import { readStore, writeStore } from '../storage/store';
 import { PHYS } from '../config';
 import { defaultEntity, type Entity, type EntityType } from '../entities/entities';
 import type { LevelData, Platform, StrokeJson } from '../levels/level';
@@ -98,16 +99,12 @@ export function parseSandbox(text: string): SandboxData {
   return d;
 }
 
-// ---- slots no localStorage ----
+// ---- construções salvas ----
 const KEY = 'momentum.sandbox.v1';
 type Slots = Record<string, string>; // nome -> JSON serializado
 
-function readSlots(): Slots {
-  try { return JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {}; } catch { return {}; }
-}
-function writeSlots(s: Slots): boolean {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; }
-}
+const readSlots = (): Slots => ({ ...readStore(KEY) });
+const writeSlots = (s: Slots): boolean => writeStore(KEY, s);
 export const listSlots = () => Object.keys(readSlots()).filter((n) => n !== '__atual').sort((a, b) => a.localeCompare(b));
 export const saveSlot = (name: string, d: SandboxData) => { const s = readSlots(); s[name] = serializeSandbox(d); return writeSlots(s); };
 export function loadSlot(name: string): SandboxData | null {
