@@ -1,0 +1,77 @@
+{
+  "id": "lab-magnet",
+  "name": "Ímã",
+  "world": 0,
+  "hint": "O salto sozinho não alcança a meta. O ímã puxa o carrinho em voo.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 58,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 14,
+  "materialPar": 12,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        10
+      ],
+      [
+        3,
+        9.7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    [
+      [
+        36,
+        4
+      ],
+      [
+        40,
+        4
+      ],
+      [
+        44,
+        4
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "magnet",
+      "x": 30,
+      "y": 12,
+      "r": 12,
+      "strength": 10
+    }
+  ],
+  "stars": [
+    [
+      18.9,
+      7.9
+    ],
+    [
+      28.4,
+      6.1
+    ]
+  ],
+  "goal": {
+    "x": 40,
+    "y": 3.5,
+    "w": 4,
+    "h": 4
+  }
+}

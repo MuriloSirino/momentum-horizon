@@ -1,0 +1,88 @@
+{
+  "id": "lab-spikes",
+  "name": "Espinhos",
+  "world": 0,
+  "hint": "Não toque nos espinhos: passe entre o chão e a parede.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 50,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 40,
+  "materialPar": 33,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        10
+      ],
+      [
+        3,
+        9.7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    [
+      [
+        34,
+        2
+      ],
+      [
+        38,
+        2
+      ],
+      [
+        42,
+        2
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "spikes",
+      "x": 11,
+      "y": -1,
+      "w": 21,
+      "h": 1.9
+    },
+    {
+      "type": "spikes",
+      "x": 21,
+      "y": 4.2,
+      "w": 1,
+      "h": 6
+    }
+  ],
+  "stars": [
+    [
+      16.2,
+      2.6
+    ],
+    [
+      24.6,
+      2.6
+    ],
+    [
+      31.5,
+      2.5
+    ]
+  ],
+  "goal": {
+    "x": 38,
+    "y": 1.5,
+    "w": 4,
+    "h": 4
+  }
+}

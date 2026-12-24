@@ -1,0 +1,82 @@
+{
+  "id": "w3-1",
+  "name": "Gravidade Baixa",
+  "world": 3,
+  "hint": "Dentro da zona azul a gravidade é bem menor: um salto vira um voo longo.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 66,
+    "maxY": 40
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 12,
+  "materialPar": 9,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        14
+      ],
+      [
+        3,
+        13.7
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        7,
+        12
+      ]
+    ],
+    [
+      [
+        42,
+        6
+      ],
+      [
+        46,
+        6
+      ],
+      [
+        50,
+        6
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "lowgrav",
+      "x": 14,
+      "y": -3,
+      "w": 34,
+      "h": 40,
+      "scale": 0.22
+    }
+  ],
+  "stars": [
+    [
+      12.4,
+      9.7
+    ],
+    [
+      23.8,
+      12.1
+    ],
+    [
+      36.6,
+      9.7
+    ]
+  ],
+  "goal": {
+    "x": 46,
+    "y": 5.5,
+    "w": 4,
+    "h": 4
+  }
+}

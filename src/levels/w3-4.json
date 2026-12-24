@@ -1,0 +1,152 @@
+{
+  "id": "w3-4",
+  "name": "Grande Final",
+  "world": 3,
+  "hint": "Loop, vento, plataforma que some, trilho magnético e ponte que quebra. Tudo junto! O impulso (Espaço ou toque) salva um loop por pouco.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 96,
+    "maxY": 40
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 85,
+  "materialPar": 64,
+  "fuel": 0.9,
+  "fixedTracks": [
+    [
+      [
+        1,
+        22
+      ],
+      [
+        3,
+        21.4
+      ],
+      [
+        5,
+        20.2
+      ],
+      [
+        7,
+        18.4
+      ],
+      [
+        9,
+        16.4
+      ]
+    ],
+    [
+      [
+        82,
+        6.6
+      ],
+      [
+        86,
+        6.6
+      ],
+      [
+        90,
+        6.6
+      ]
+    ]
+  ],
+  "platforms": [
+    {
+      "points": [
+        [
+          54,
+          10
+        ],
+        [
+          58,
+          10
+        ],
+        [
+          62,
+          10
+        ]
+      ],
+      "blink": {
+        "on": 3,
+        "off": 1,
+        "phase": 1
+      }
+    },
+    {
+      "points": [
+        [
+          62,
+          10
+        ],
+        [
+          65,
+          10.6
+        ],
+        [
+          68,
+          10
+        ],
+        [
+          71,
+          8.6
+        ],
+        [
+          74,
+          7
+        ]
+      ],
+      "magnetic": true
+    },
+    {
+      "points": [
+        [
+          74,
+          7
+        ],
+        [
+          78,
+          6.6
+        ],
+        [
+          82,
+          6.6
+        ]
+      ],
+      "breakAfter": 1
+    }
+  ],
+  "entities": [
+    {
+      "type": "wind",
+      "x": 34,
+      "y": 0,
+      "w": 6,
+      "h": 20,
+      "fx": 0,
+      "fy": 14
+    }
+  ],
+  "stars": [
+    [
+      26,
+      6.6
+    ],
+    [
+      46.7,
+      11.7
+    ],
+    [
+      66.7,
+      10.8
+    ]
+  ],
+  "goal": {
+    "x": 86,
+    "y": 6,
+    "w": 4,
+    "h": 4
+  }
+}

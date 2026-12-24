@@ -1,0 +1,76 @@
+{
+  "id": "w1-4",
+  "name": "Montanha-Russa",
+  "world": 1,
+  "hint": "Loop e salto na mesma pista. Se faltar pouco, toque na tela ou aperte Espaço para um impulso!",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 72,
+    "maxY": 36
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 80,
+  "materialPar": 73,
+  "fuel": 0.9,
+  "fixedTracks": [
+    [
+      [
+        1,
+        22
+      ],
+      [
+        3,
+        21.4
+      ],
+      [
+        5,
+        20.2
+      ],
+      [
+        7,
+        18.4
+      ],
+      [
+        9,
+        16.4
+      ]
+    ],
+    [
+      [
+        50,
+        7
+      ],
+      [
+        56,
+        7
+      ],
+      [
+        62,
+        7
+      ]
+    ]
+  ],
+  "stars": [
+    [
+      25.5,
+      8.9
+    ],
+    [
+      33.7,
+      2.3
+    ],
+    [
+      51.2,
+      8.8
+    ]
+  ],
+  "goal": {
+    "x": 57,
+    "y": 6.5,
+    "w": 4,
+    "h": 4
+  }
+}

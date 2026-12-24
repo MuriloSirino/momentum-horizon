@@ -1,0 +1,95 @@
+{
+  "id": "w1-3",
+  "name": "Primeiro Loop",
+  "world": 1,
+  "hint": "Ferramenta Loop: arraste a partir da ponta da pista para definir o raio. Uma queda alta dá a velocidade do loop; se faltar pouco, toque na tela ou aperte Espaço para um impulso.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 62,
+    "maxY": 34
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 85,
+  "materialPar": 71,
+  "fuel": 0.9,
+  "fixedTracks": [
+    [
+      [
+        1,
+        20
+      ],
+      [
+        3,
+        19.4
+      ],
+      [
+        5,
+        18.2
+      ],
+      [
+        7,
+        16.4
+      ],
+      [
+        9,
+        14.4
+      ]
+    ],
+    [
+      [
+        46,
+        3
+      ],
+      [
+        50,
+        3
+      ],
+      [
+        54,
+        3
+      ]
+    ]
+  ],
+  "stars": [
+    [
+      17.3,
+      3.5
+    ],
+    [
+      25.6,
+      8.3
+    ],
+    [
+      35.2,
+      2.7
+    ]
+  ],
+  "goal": {
+    "x": 50,
+    "y": 2.5,
+    "w": 4,
+    "h": 4
+  },
+  "tutorial": [
+    {
+      "text": "1/3 · Desenhe uma descida longa até perto do chão: altura vira velocidade.",
+      "until": "strokes",
+      "count": 1,
+      "target": "[data-tool=pen]"
+    },
+    {
+      "text": "2/3 · Escolha o Loop e arraste a partir da ponta da sua pista: a distância define o raio.",
+      "until": "strokes",
+      "count": 2,
+      "target": "[data-tool=loop]"
+    },
+    {
+      "text": "3/3 · Ligue a saída do loop à meta (a Linha ajuda) e aperte INICIAR. Se o carrinho não completar o loop, use o impulso (Espaço ou toque) na subida.",
+      "until": "start",
+      "target": "[data-a=start]"
+    }
+  ]
+}

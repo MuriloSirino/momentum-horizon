@@ -1,0 +1,107 @@
+{
+  "id": "lab-brake",
+  "name": "Rampa de Freio",
+  "world": 0,
+  "hint": "Rápido demais, o carrinho decola na lombada e passa da meta. Passe pela rampa de freio antes.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 60,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 36,
+  "materialPar": 32,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        14
+      ],
+      [
+        3,
+        13.7
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        7,
+        12
+      ]
+    ],
+    [
+      [
+        30,
+        2
+      ],
+      [
+        32,
+        4.2
+      ],
+      [
+        34,
+        4.2
+      ],
+      [
+        36,
+        2
+      ]
+    ],
+    [
+      [
+        36,
+        2
+      ],
+      [
+        39,
+        2
+      ],
+      [
+        42,
+        2
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "brake",
+      "x": 20,
+      "y": 0.5,
+      "w": 6,
+      "h": 3,
+      "power": 6
+    },
+    {
+      "type": "spikes",
+      "x": 42.5,
+      "y": -1,
+      "w": 10,
+      "h": 2.5
+    }
+  ],
+  "stars": [
+    [
+      10.8,
+      9.3
+    ],
+    [
+      16.9,
+      2.4
+    ],
+    [
+      27,
+      2.4
+    ]
+  ],
+  "goal": {
+    "x": 38,
+    "y": 1.5,
+    "w": 4,
+    "h": 1.6
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "w2-1",
+  "name": "Avenida Neon",
+  "world": 2,
+  "hint": "O booster dá energia para subir. A parede bloqueia o chão: passe por cima dela!",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 58,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 50,
+  "materialPar": 42,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7.7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    [
+      [
+        40,
+        8
+      ],
+      [
+        44,
+        8
+      ],
+      [
+        48,
+        8
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "booster",
+      "x": 10,
+      "y": 0.5,
+      "w": 6,
+      "h": 3,
+      "power": 12
+    },
+    {
+      "type": "wall",
+      "x": 20,
+      "y": -1,
+      "w": 1,
+      "h": 5
+    }
+  ],
+  "stars": [
+    [
+      14.7,
+      2
+    ],
+    [
+      22,
+      6.9
+    ],
+    [
+      31.9,
+      9.8
+    ]
+  ],
+  "goal": {
+    "x": 44,
+    "y": 7.5,
+    "w": 4,
+    "h": 4
+  }
+}

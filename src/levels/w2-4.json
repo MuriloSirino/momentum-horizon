@@ -1,0 +1,98 @@
+{
+  "id": "w2-4",
+  "name": "Salto Longo",
+  "world": 2,
+  "hint": "A barreira de energia só deixa passar quem estiver rápido. Depois, um salto longo por cima da serra!",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 72,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 40,
+  "materialPar": 34,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        16
+      ],
+      [
+        3,
+        15.7
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        7,
+        14
+      ]
+    ],
+    [
+      [
+        50,
+        2
+      ],
+      [
+        56,
+        2
+      ],
+      [
+        62,
+        2
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "booster",
+      "x": 14,
+      "y": 0,
+      "w": 6,
+      "h": 3.5,
+      "power": 10
+    },
+    {
+      "type": "barrier",
+      "x": 24,
+      "y": 0,
+      "w": 0.6,
+      "h": 6,
+      "minSpeed": 15
+    },
+    {
+      "type": "saw",
+      "x": 42,
+      "y": 3,
+      "r": 1,
+      "ay": 2,
+      "period": 2.5
+    }
+  ],
+  "stars": [
+    [
+      18.7,
+      2.2
+    ],
+    [
+      36.5,
+      7.3
+    ],
+    [
+      44.9,
+      6.5
+    ]
+  ],
+  "goal": {
+    "x": 56,
+    "y": 1.5,
+    "w": 4,
+    "h": 4
+  }
+}

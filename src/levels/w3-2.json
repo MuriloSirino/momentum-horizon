@@ -1,0 +1,86 @@
+{
+  "id": "w3-2",
+  "name": "Mundo Invertido",
+  "world": 3,
+  "hint": "O inversor troca a gravidade: o carrinho cai para cima! Desenhe um teto para ele andar de cabeça para baixo.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 54,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 45,
+  "materialPar": 40,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7.7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    [
+      [
+        38,
+        2
+      ],
+      [
+        42,
+        2
+      ],
+      [
+        46,
+        2
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "inverter",
+      "x": 15,
+      "y": 2.4,
+      "r": 0.9
+    },
+    {
+      "type": "inverter",
+      "x": 33,
+      "y": 5.9,
+      "r": 0.9
+    }
+  ],
+  "stars": [
+    [
+      16.6,
+      2.8
+    ],
+    [
+      27.2,
+      5.6
+    ],
+    [
+      37.6,
+      4.2
+    ]
+  ],
+  "goal": {
+    "x": 42,
+    "y": 1.5,
+    "w": 4,
+    "h": 4
+  }
+}

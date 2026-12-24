@@ -1,0 +1,79 @@
+{
+  "id": "lab-portal",
+  "name": "Portal",
+  "world": 0,
+  "hint": "A meta está no alto. Atravesse o portal rosa e saia pelo dourado.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 46,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 20,
+  "materialPar": 15,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        8
+      ],
+      [
+        3,
+        7.7
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        7,
+        6
+      ]
+    ],
+    [
+      [
+        30,
+        18
+      ],
+      [
+        34,
+        18
+      ],
+      [
+        38,
+        18
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "portal",
+      "x": 16,
+      "y": 2.4,
+      "r": 0.9,
+      "tx": 25,
+      "ty": 20,
+      "exitAngle": 15
+    }
+  ],
+  "stars": [
+    [
+      13.6,
+      2.7
+    ],
+    [
+      28.5,
+      20.8
+    ]
+  ],
+  "goal": {
+    "x": 34,
+    "y": 17.5,
+    "w": 4,
+    "h": 4
+  }
+}

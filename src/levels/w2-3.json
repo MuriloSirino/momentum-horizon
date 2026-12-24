@@ -1,0 +1,90 @@
+{
+  "id": "w2-3",
+  "name": "Ímã e Portal",
+  "world": 2,
+  "hint": "Entre no portal rosa. Do outro lado, o ímã puxa o carrinho em voo até a meta.",
+  "bounds": {
+    "minX": -5,
+    "minY": -3,
+    "maxX": 60,
+    "maxY": 30
+  },
+  "start": {
+    "v": 3
+  },
+  "material": 20,
+  "materialPar": 14,
+  "fuel": 0,
+  "fixedTracks": [
+    [
+      [
+        1,
+        9
+      ],
+      [
+        3,
+        8.7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    [
+      [
+        42,
+        12
+      ],
+      [
+        46,
+        12
+      ],
+      [
+        50,
+        12
+      ]
+    ]
+  ],
+  "entities": [
+    {
+      "type": "portal",
+      "x": 14,
+      "y": 2.4,
+      "r": 0.9,
+      "tx": 24,
+      "ty": 15,
+      "exitAngle": 20
+    },
+    {
+      "type": "magnet",
+      "x": 38,
+      "y": 20,
+      "r": 10,
+      "strength": 10
+    }
+  ],
+  "stars": [
+    [
+      12.3,
+      3.1
+    ],
+    [
+      29.3,
+      16.1
+    ],
+    [
+      40.3,
+      14.4
+    ]
+  ],
+  "goal": {
+    "x": 46,
+    "y": 11.5,
+    "w": 4,
+    "h": 4
+  }
+}
