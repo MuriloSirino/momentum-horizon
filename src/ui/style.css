@@ -240,3 +240,25 @@ button.tertiary, #menu nav button.tertiary { border: none; background: none !imp
 
 /* O Playloop bloqueia downloads. */
 .in-playloop [data-a=sbExport] { display: none; }
+
+/* Celular deitado: pouca altura. O canto esquerdo, até 64 x 104 px, é do botão Sair do Playloop. */
+@media (max-height: 500px) {
+  .logo { display: none !important; }
+  .top-left { top: 10px; left: 72px; padding: 6px 14px; }
+  .top-right { top: 10px; right: 10px; left: auto; padding: 4px 16px; }
+  .rail { left: 8px; top: auto; bottom: 10px; transform: none; display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; }
+  .rail > :not(button) { display: none; }
+  button.icon { width: 42px; height: 42px; }
+  .toolbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 10px; }
+  .toolbar button { flex: none; }
+  .hint { top: 66px; bottom: auto; font-size: 12px; padding: 6px 14px; max-width: min(460px, calc(100% - 160px)); }
+  .boost { bottom: 14px; right: 14px; }
+  .sbpanel { top: 66px; bottom: 66px; left: auto; right: 10px; width: 250px; max-height: none; }
+  .advanced { left: 116px; right: auto; width: 268px; bottom: 66px; }
+  .card { padding: 14px 24px; }
+  #menu .main .biglogo { margin-bottom: 10px; }
+  #menu .main .biglogo .m { font-size: 40px; }
+  #menu .main .biglogo .h { font-size: 12px; margin-top: 6px; }
+  #menu .main nav { width: min(460px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #menu .main nav .primary { grid-column: 1 / -1; }
+}
